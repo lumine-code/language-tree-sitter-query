@@ -1,17 +1,13 @@
-const { describe, beforeEach, afterEach, it } = require("node:test");
+const { describe, beforeEach, it } = require("node:test");
 const assert = require("node:assert/strict");
 describe("Conservative tree-sitter-query indentation", () => {
   let editor;
 
-  beforeEach(async () => {
-    await lumine.packages.activatePackage("language-tree-sitter-query");
-    editor = await lumine.workspace.open();
-    editor.setGrammar(lumine.grammars.grammarForScopeName("source.scm"));
+  beforeEach(async (t) => {
+    editor = await globalThis.grammarFixtures.open(t, "language-tree-sitter-query", "source.scm");
     editor.update({ tabLength: 4, softTabs: true });
     await editor.whenGrammarSettled();
   });
-
-  afterEach(() => editor?.destroy());
 
   for (const [name, source, row, columns] of [
     ["a completed named node", "(identifier) @name", 0, 0],
